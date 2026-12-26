@@ -1,5 +1,10 @@
-Django==6.1.4
-django-countries==9.1.0
-python-decouple==3.8
-six==1.17.0
-stripe==17.2.0
+Django
+python-decouple
+django-crispy-forms
+crispy-bootstrap4
+django-countries
+django-widget-tweaks
+whitenoise
+Pillow
+stripe
+six
