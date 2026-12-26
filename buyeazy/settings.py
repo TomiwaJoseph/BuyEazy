@@ -15,7 +15,7 @@ SECRET_KEY = config(
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = config('DEBUG', cast=bool, default=False)
 
-ALLOWED_HOSTS = ['127.0.0.1', 'tjbuyeazy.onrender.com', 'localhost']
+ALLOWED_HOSTS = ['127.0.0.1', 'tjbuyeazy.wasmer.app', 'localhost']
 AUTH_USER_MODEL = 'users.CustomUser'
 
 
@@ -147,4 +147,12 @@ EMAIL_PORT = 587
 EMAIL_USE_TLS = True
 ACCOUNT_EMAIL_VERIFICATION = 'none'
 
-CSRF_TRUSTED_ORIGINS = ["https://tjbuyeazy.onrender.com"]
+
+if not DEBUG:
+    CSRF_TRUSTED_ORIGINS = ["https://tjbuyeazy.wasmer.app/"]
+    SECURE_SSL_REDIRECT = True
+    SESSION_COOKIE_SECURE = True
+    CSRF_COOKIE_SECURE = True
+    SECURE_HSTS_SECONDS = 31536000
+    SECURE_HSTS_INCLUDE_SUBDOMAINS = True
+    SECURE_HSTS_PRELOAD = True
